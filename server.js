@@ -8,12 +8,12 @@ const distDir = path.join(__dirname, 'dist');
 const app = express();
 const PORT = 3000;
 
-// Assets (JS, CSS, etc.) gerados pelo build do Vite — servidos sem CSP customizado.
-// O CSP é aplicado apenas no HTML inicial de cada rota.
+// Assets (JS, CSS, etc.) produced by the Vite build — served without a custom CSP.
+// CSP is applied only on the initial HTML response of each route.
 app.use('/assets', express.static(path.join(distDir, 'assets')));
 
 const POLICIES = {
-  '/com-csp': {
+  '/with-csp': {
     header: 'Content-Security-Policy',
     value: [
       "default-src 'self'",
@@ -42,15 +42,15 @@ function sendApp(req, res) {
 }
 
 app.get('/', sendApp);
-app.get('/sem-csp', sendApp);
-app.get('/com-csp', sendApp);
+app.get('/no-csp', sendApp);
+app.get('/with-csp', sendApp);
 app.get('/report-only', sendApp);
 
 app.listen(PORT, () => {
-  console.log(`Servidor rodando em http://localhost:${PORT}`);
-  console.log('Rotas:');
-  console.log('  /            -> índice');
-  console.log('  /sem-csp     -> sem CSP');
-  console.log('  /com-csp     -> CSP estrito');
+  console.log(`Server running at http://localhost:${PORT}`);
+  console.log('Routes:');
+  console.log('  /            -> index');
+  console.log('  /no-csp      -> no CSP');
+  console.log('  /with-csp    -> strict CSP');
   console.log('  /report-only -> CSP report-only');
 });

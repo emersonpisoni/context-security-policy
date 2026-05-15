@@ -1,17 +1,17 @@
 export default function HomePage() {
   return (
     <main>
-      <h1>Estudo de Content Security Policy</h1>
+      <h1>Content Security Policy Study</h1>
       <p>
-        Abra cada rota com o <strong>DevTools do navegador aberto (aba Console)</strong>{' '}
-        e compare quais recursos executam e quais são bloqueados:
+        Open each route with the <strong>browser DevTools open (Console tab)</strong>{' '}
+        and compare which resources execute and which are blocked:
       </p>
       <ul>
-        <li><a href="/sem-csp">/sem-csp</a> — sem CSP, tudo executa</li>
-        <li><a href="/com-csp">/com-csp</a> — com CSP estrito, conteúdo perigoso é bloqueado</li>
-        <li><a href="/report-only">/report-only</a> — modo report-only: reporta violações sem bloquear</li>
+        <li><a href="/no-csp">/no-csp</a> — no CSP, everything executes</li>
+        <li><a href="/with-csp">/with-csp</a> — strict CSP, dangerous content is blocked</li>
+        <li><a href="/report-only">/report-only</a> — report-only mode: violations are logged but not blocked</li>
       </ul>
-      <p>Veja o <code>README.md</code> para a teoria.</p>
+      <p>See the <code>README.md</code> for the theory.</p>
     </main>
   );
 }

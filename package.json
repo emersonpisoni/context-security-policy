@@ -1,7 +1,7 @@
 {
   "name": "context-security-policy",
   "version": "1.0.0",
-  "description": "Estudo prático sobre Content Security Policy (CSP) com React + Vite",
+  "description": "Hands-on study of Content Security Policy (CSP) with React + Vite",
   "type": "module",
   "scripts": {
     "dev": "vite",
